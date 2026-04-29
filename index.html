@@ -270,7 +270,8 @@
                         id: 'p_' + Date.now() + Math.random(),
                         name: item.name,
                         category: cat,
-                        color: getColorForCategory(cat)
+                        // 직접 입력(isManual)인 경우 개별적으로 랜덤 색상 부여
+                        color: item.isManual ? getRandomNeonColor() : getColorForCategory(cat)
                     });
                 }
             });
@@ -360,7 +361,8 @@
         // Manual Add Logic
         btnAddManual.addEventListener('click', () => {
             const names = manualNamesInput.value.split('\n');
-            const list = names.filter(n => n.trim()).map(n => ({ name: n.trim(), category: '기본' }));
+            // 직접 추가하는 경우 isManual: true 플래그 추가
+            const list = names.filter(n => n.trim()).map(n => ({ name: n.trim(), category: '기본', isManual: true }));
             addParticipantsWithCategory(list);
             manualNamesInput.value = '';
         });
